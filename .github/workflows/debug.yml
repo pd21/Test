@@ -15,6 +15,7 @@ jobs:
     name: Update tags
     runs-on: ubuntu-latest
     strategy:  
+      fail-fast: false
       matrix:
         packages: ["package-common","package-components","package-explore"]
 
@@ -32,6 +33,15 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: 16
+
+      - name: Simulate failure for one package
+        env:
+          PACKAGE: ${{ matrix.packages }}
+        run: |
+            if [ "$PACKAGE" = "package-components" ]; then
+              echo "Simulating a failure for $PACKAGE"
+              exit 1
+            fi    
 
       - name: Read package details
         id: package_details

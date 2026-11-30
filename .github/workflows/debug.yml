@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        decsription: "tag to be created"
+        description: "tag to be created"
         required: true
         default: ci-test-new
 
@@ -36,8 +36,8 @@ jobs:
       - name: Read package details
         id: package_details
         run: |
-          VERSION= $(node -p "require('./packages/${{ matrix.packages}}/package.json').version")   
-          NAME= $(node -p "require('./packages/${{ matrix.packages}}/package.json').name")   
+          VERSION=$(node -p "require('./packages/${{ matrix.packages}}/package.json').version")   
+          NAME=$(node -p "require('./packages/${{ matrix.packages}}/package.json').name")   
           echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
           echo "NAME=$NAME" >> $GITHUB_OUTPUT
 

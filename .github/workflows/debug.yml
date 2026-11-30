@@ -15,7 +15,6 @@ jobs:
     name: Update tags
     runs-on: ubuntu-latest
     strategy:  
-      fail-fast: false
       matrix:
         packages: ["package-common","package-components","package-explore"]
 
